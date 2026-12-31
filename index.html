@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><title>Field Mapper</title>
+<style>
+:root{--bg:#eef1ea;--ink:#1d2b1f;--line:#c5cdbf;--go:#2f6b3a;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#141b15;--ink:#e3eadf;--line:#354237;--go:#4c9a5b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,sans-serif;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+button,input,label.btn{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink)}
+label.btn,#go{background:var(--go);color:#fff;display:inline-block}button.on{background:var(--ink);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}input[type=number]{width:80px}
+#map{width:100%;height:62vh;border:1px solid var(--line);touch-action:none;display:block}
+li{margin:4px 0}
+</style></head><body>
+<h2>Field Mapper</h2>
+<div class="row"><label class="btn">Select photos<input id="files" type="file" multiple accept=".jpg,.jpeg,image/jpeg" hidden></label>
+<label>Height m <input id="alt" type="number" value="60"></label><button id="go">Stitch map</button><button id="open">Open saved</button></div>
+<div id="status">Choose JPEGs from the Files app so GPS is kept.</div>
+<canvas id="map"></canvas>
+<div class="row"><button data-mode="pan" class="on">Move</button><button data-mode="bound">Boundary</button><button data-mode="point">Add point</button><button data-mode="dist">Distance</button><button id="undo">Undo</button><button id="me">My location</button></div>
+<div id="info"></div><ol id="points"></ol>
+<div class="row"><button id="png">Map PNG</button><button id="pgw">World file</button><button id="kml">KML</button><button id="csv">CSV</button></div>
+<script src="core.js"></script><script src="stitch.js"></script><script src="app.js"></script>
+</body></html>
