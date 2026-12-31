@@ -1,8 +1,8 @@
 # Field Mapper
-Stitches drone photos into a georeferenced map, in the browser. Photos never leave the phone.  
+Stitches drone photos into a georeferenced map, in the browser. Photos never leave the phone.
 
 ## Deploy
-Upload all files to a GitHub repo root, then Settings > Pages > Deploy from branch > main / root.
+Upload all files to the repo root, including .github/workflows/deploy.yml. Set Settings > Pages > Source to GitHub Actions.
 Open the HTTPS link in Safari, then Share > Add to Home Screen.
 
 ## Fly and load
